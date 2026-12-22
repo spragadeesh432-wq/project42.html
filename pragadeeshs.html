@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Mobiles - Your phone, fixed the same day</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body-font);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  color: var(--main-color);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* HEADER */
+header {
+  background-color: var(--main-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  margin-left: 18px;
+  font-size: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* SECTIONS */
+section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: white;
+  padding: 14px 28px;
+  border-radius: var(--corner);
+  font-weight: bold;
+  transition: transform var(--hover-time), opacity var(--hover-time);
+}
+
+.btn:hover {
+  transform: translateY(var(--hover-lift));
+  opacity: 0.9;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 16px;
+  border-radius: var(--corner);
+  background-color: white;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+.status.open {
+  color: var(--accent-color);
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.card {
+  background-color: white;
+  padding: 24px;
+  border-radius: var(--corner);
+  text-align: center;
+  transition: transform var(--hover-time);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform: translateY(var(--hover-lift));
+}
+
+.card .icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 8px;
+}
+
+/* FAQ */
+.faq-item {
+  background-color: white;
+  border-radius: var(--corner);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 18px;
+  font-family: var(--heading-font);
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--main-color);
+  cursor: pointer;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 18px 18px 18px;
+}
+
+.faq-answer.show {
+  display: block;
+}
+
+/* FOOTER */
+footer {
+  background-color: var(--main-color);
+  color: white;
+  text-align: center;
+  padding: 24px 20px;
+}
+
+/* ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time), transform var(--fade-time);
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 28px; }
+  header { justify-content: center; text-align: center; }
+  nav a { margin: 0 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="logo">📱 QuickFix Mobiles</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#hours">Hours</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero fade" id="home">
+  <h1>Your phone, fixed the same day</h1>
+  <p>Fast, friendly mobile repair for students and families nearby.</p>
+  <a href="#services" class="btn">See Our Services</a>
+  <br>
+  <div class="status" id="status">Checking...</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="fade" id="about">
+  <h2>About QuickFix Mobiles</h2>
+  <p style="margin-top:12px;">We are a small local mobile repair shop. Bring your phone in, we will check it and tell you the price before we start.</p>
+  <p>Add details here</p>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="fade" id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Screen Replacement</h3>
+      <p>Cracked screen fixed.</p>
+      <p class="price">Rs. 1500</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔋</div>
+      <h3>Battery Change</h3>
+      <p>New battery, more backup.</p>
+      <p class="price">Rs. 800</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔌</div>
+      <h3>Charging Port Repair</h3>
+      <p>Loose charging fixed.</p>
+      <p class="price">Rs. 500</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Software Update</h3>
+      <p>Update and setup help.</p>
+      <p class="price">Rs. 300</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section class="fade" id="hours">
+  <h2>Opening Hours</h2>
+  <p style="margin-top:12px;">🕙 Open every day, 10 AM to 8 PM</p>
+  <p>Monday to Sunday: 10 AM - 8 PM</p>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="fade" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div style="margin-top:20px;">
+    <div class="faq-item">
+      <button class="faq-question">How long does a screen replacement take? ▼</button>
+      <div class="faq-answer">Most screen replacements are done the same day. Add details here</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Do I need to book an appointment? ▼</button>
+      <div class="faq-answer">No appointment needed. Just walk in during opening hours.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Will my data be safe? ▼</button>
+      <div class="faq-answer">We only fix the part you asked for. Add details here</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="fade" id="contact">
+  <h2>Visit Us</h2>
+  <p style="margin-top:12px;">📍 Add details here</p>
+  <p>📞 Add details here</p>
+  <p>🕙 Open every day, 10 AM to 8 PM</p>
+  <br>
+  <a href="#services" class="btn">See Our Services</a>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>📱 QuickFix Mobiles - Your phone, fixed the same day</p>
+  <p>Open every day, 10 AM to 8 PM</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 20;
+
+// Open now / Closed
+function checkStatus() {
+  const now = new Date();
+  const hour = now.getHours();
+  const statusEl = document.getElementById("status");
+  if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) {
+    statusEl.textContent = "🟢 Open now - Closes at 8 PM";
+    statusEl.classList.add("open");
+  } else {
+    statusEl.textContent = "🔴 Closed - Opens at 10 AM";
+  }
+}
+checkStatus();
+
+// FAQ open on click
+const questions = document.querySelectorAll(".faq-question");
+questions.forEach(function(q) {
+  q.addEventListener("click", function() {
+    const answer = q.nextElementSibling;
+    answer.classList.toggle("show");
+  });
+});
+
+// Fade in on scroll
+const fadeElements = document.querySelectorAll(".fade");
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: FADE_START });
+
+fadeElements.forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
